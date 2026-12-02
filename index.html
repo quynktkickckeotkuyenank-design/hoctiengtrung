@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gia sư HSK 3.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Fredoka:wght@500;600&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f1;--card:#fff;--sand:#f8d8e5;--brown:#7b5a70;--ink:#4a3b44;--jade:#3d8c76;--bad:#c0456a;--mut:#9a8793;--pink:#ffd9e8;--lav:#e6dcff;--mint:#d6f3e6;--peach:#ffe6cf}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 "Nunito",system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(circle at 8% 12%,#ffd9e8aa 0,transparent 38%),radial-gradient(circle at 92% 20%,#e6dcffaa 0,transparent 40%),radial-gradient(circle at 50% 100%,#d6f3e6aa 0,transparent 45%),var(--bg);background-attachment:fixed}
+.zh{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif}
+h1,h2{font-family:"Fredoka","Nunito",sans-serif;margin:.2em 0;font-weight:600}h2{color:var(--brown)}
+header{background:linear-gradient(120deg,#ffc9de,#e0d2ff 60%,#cdf0e1);padding:12px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-radius:0 0 26px 26px;box-shadow:0 6px 18px #d9a9c455;color:#5b3f55}
+header strong{font-family:"Fredoka",sans-serif;font-size:1.25rem}
+header .fl{display:inline-block}
+@media(prefers-reduced-motion:no-preference){header .fl{animation:fl 3.5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-4px) rotate(8deg)}}}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 4px;max-width:760px;margin:0 auto}
+nav button,.btn{border:2px solid #fff;background:#fff;color:var(--brown);padding:8px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 3px 10px #d9a9c444}
+nav button:nth-child(4n+1){background:var(--pink)}nav button:nth-child(4n+2){background:var(--lav)}nav button:nth-child(4n+3){background:var(--mint)}nav button:nth-child(4n){background:var(--peach)}
+nav button.on,.btn.main{background:linear-gradient(135deg,#cf5c8a,#9a72d0);color:#fff;border-color:#fff}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9a72d0;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){nav button,.btn,.chip{transition:transform .15s}nav button:hover,.btn:hover,.chip:hover{transform:translateY(-2px) scale(1.03)}}
+main{max-width:760px;margin:0 auto;padding:8px 16px 60px}
+.card{background:#fffdfb;border:2px solid #fff;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 10px 28px #d9a9c43a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{border-radius:20px;padding:12px;text-align:center}.stat:nth-child(1){background:var(--pink)}.stat:nth-child(2){background:var(--mint)}.stat:nth-child(3){background:var(--lav)}.stat:nth-child(4){background:var(--peach)}
+.stat b{display:block;font-size:1.9rem;font-family:"Fredoka",sans-serif;color:var(--brown)}.stat span{color:#6d5a68;font-size:.9rem}
+.big{font-size:3.6rem;text-align:center;margin:.1em 0;color:#b4527f}.center{text-align:center}
+.card.center{background:linear-gradient(160deg,#fff,#fff0f6 55%,#f1eaff)}
+input,textarea{width:100%;padding:11px 14px;border:2px solid var(--sand);border-radius:16px;font:inherit;background:#fffafc;margin:5px 0}
+.chip{display:inline-block;margin:5px;padding:8px 16px;border:2px solid #fff;border-radius:999px;background:var(--pink);cursor:pointer;font-size:1.3rem;box-shadow:0 3px 10px #d9a9c444}
+.chip:nth-child(3n+2){background:var(--lav)}.chip:nth-child(3n){background:var(--mint)}
+.chip.used{opacity:.3;pointer-events:none}.slot{min-height:58px;border-bottom:3px dotted #e8b4cb;margin:10px 0}
+.ok{color:var(--jade)}.no{color:var(--bad)}.mut{color:var(--mut)}.msg{padding:12px 14px;border-radius:16px;background:#ffe3ea;color:#a3324f;margin:8px 0}
+.fb{background:#f6f0ff;border-radius:18px;padding:14px;margin-top:12px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:2px dotted var(--sand);text-align:left;vertical-align:top}
+a.btn{display:inline-block;text-decoration:none}
+</style></head><body>
+<header><strong><span class="fl">☁️</span> Gia sư HSK 3.0 <span class="fl">✨</span></strong><span id="who"></span></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(u,o={}){try{const r=await fetch(u,o);const j=await r.json().catch(()=>({error:"Phản hồi không hợp lệ từ máy chủ."}));if(!r.ok&&!j.error)j.error="Lỗi "+r.status;if(r.status==401){boot();}return j}catch(e){return{error:"Không kết nối được máy chủ."}}}
+const post=(u,b)=>api(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+const err=e=>e?`<div class="msg" role="alert">${esc(e)}</div>`:"";
+function speak(t){if(!("speechSynthesis" in window))return alert("Trình duyệt không hỗ trợ đọc giọng nói.");const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+const TABS={home:"🏠 Tổng quan",flash:"🃏 Flashcard",order:"🧩 Sắp xếp câu",blank:"✏️ Điền từ",pron:"🎤 Phát âm",write:"💌 Viết câu",errors:"📒 Sổ lỗi sai",lab:"🧪 Exam Lab"};
+function nav(t){$("#nav").innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==t?"on":""}" onclick="go('${k}')">${v}</button>`).join("");}
+function go(t){nav(t);window["v_"+t]()}
+async function boot(){const m=await api("/api/me");if(!m.user){$("#nav").innerHTML="";$("#who").innerHTML="";return login()}
+ $("#who").innerHTML=`${esc(m.user)} <button class="btn" onclick="out()">Thoát</button>`;go("home")}
+async function out(){await post("/api/logout",{});boot()}
+function login(msg=""){app.innerHTML=`<div class="card"><h1>Chào bạn 🌸</h1><p>Hệ thống giúp bạn củng cố HSK 2 rồi học lên HSK 3.0, từng bước chắc chắn. Đăng nhập để tiến độ được lưu lại.</p>${err(msg)}
+<input id="n" placeholder="Tên đăng nhập" autocomplete="username"><input id="p" type="password" placeholder="Mật khẩu (≥ 6 ký tự)" autocomplete="current-password">
+<button class="btn main" onclick="auth('login')">Đăng nhập</button> <button class="btn" onclick="auth('register')">Tạo tài khoản</button></div>`}
+async function auth(m){const r=await post("/api/auth/"+m,{name:$("#n").value,pw:$("#p").value});r.error?login(r.error):boot()}
+
+async function v_home(){const s=await api("/api/stats");if(s.error)return app.innerHTML=err(s.error);
+ const sg=s.accuracy==null?"Chưa có dữ liệu bài tập.":`Độ chính xác bài tập: ${s.accuracy}% (${s.attempts} câu).`;
+ const next=s.to_review>0?"Ôn "+s.to_review+" từ đến hạn ở Flashcard.":s.errors>0?"Xem lại Sổ lỗi sai rồi làm Sắp xếp câu.":"Bắt đầu Flashcard: học 5 từ mới.";
+ app.innerHTML=`<h2>Tổng quan</h2><div class="card grid">
+ <div class="stat"><b>${s.learned}/${s.total_words}</b><span>từ đã học</span></div><div class="stat"><b>${s.remembered}</b><span>từ đã nhớ</span></div>
+ <div class="stat"><b>${s.to_review}</b><span>từ cần ôn</span></div><div class="stat"><b>${s.streak}</b><span>ngày học liên tục</span></div></div>
+ <div class="card"><b>Việc nên làm tiếp:</b> ${next}<br><span class="mut">${sg} Lỗi đang theo dõi: ${s.errors}.</span></div>
+ <div class="card mut">Chưa có: bài kiểm tra đầu vào, nghe, đọc hiểu, thi thử, biểu đồ 4 kỹ năng. Xem README để biết lộ trình phát triển.</div>`}
+
+let Q=[],qi=0,flip=false;
+async function v_flash(){const r=await api("/api/flash/queue");if(r.error)return app.innerHTML=err(r.error);Q=r.cards;qi=0;flip=false;card()}
+function card(){const c=Q[qi];if(!c)return app.innerHTML=`<div class="card center"><h2>Xong lượt này 🎉</h2><p>Từ nhớ được sẽ giãn lịch ôn (1, 3, 7, 14, 30 ngày). Từ chưa nhớ sẽ quay lại ngay.</p><button class="btn main" onclick="v_flash()">Tải lượt mới</button></div>`;
+ app.innerHTML=`<h2>Flashcard <span class="mut" style="font-size:1rem">${qi+1}/${Q.length}</span></h2><div class="card center"><div class="big zh">${esc(c.hanzi)}</div>
+ <button class="btn" onclick="speak('${esc(c.hanzi)}')">🔊 Nghe</button> <button class="btn" onclick="flip=!flip;card()">Lật thẻ</button>
+ ${flip?`<p style="font-size:1.4rem">${esc(c.pinyin)}</p><p><b>${esc(c.vi)}</b> <span class="mut">(${esc(c.pos)})</span></p>${c.ex?`<p class="zh">${esc(c.ex)} <button class="btn" onclick="speak('${esc(c.ex)}')">🔊</button></p><p>${esc(c.ex_py)}<br><span class="mut">${esc(c.ex_vi)}</span></p>`:""}
+ <button class="btn" onclick="gr(0)">Chưa nhớ</button> <button class="btn main" onclick="gr(1)">Đã nhớ</button>`:`<p class="mut">Thử nhớ nghĩa và cách đọc trước khi lật.</p>`}</div>`}
+async function gr(ok){const r=await post("/api/flash/grade",{word_id:Q[qi].id,ok});if(r.error)return app.insertAdjacentHTML("afterbegin",err(r.error));qi++;flip=false;card()}
+
+let EX=[],ei=0,pick=[];
+async function exer(t){const r=await api("/api/exercises?type="+t);if(r.error)return app.innerHTML=err(r.error);EX=r.items;ei=0;exShow(t)}
+function v_order(){exer("order")}
+function v_blank(){exer("blank")}
+function exShow(t){const x=EX[ei];if(!x)return app.innerHTML=`<div class="card center"><h2>Hết bộ bài 🎀</h2><button class="btn main" onclick="exer('${t}')">Làm bộ mới</button></div>`;pick=[];
+ if(t=="order")app.innerHTML=`<h2>Sắp xếp câu <span class="mut" style="font-size:1rem">${ei+1}/${EX.length}</span></h2><div class="card"><p>Bấm các từ theo đúng trật tự để ghép thành câu.</p><div class="slot zh" id="slot" style="font-size:1.5rem"></div><div id="pool">${x.words.map((w,i)=>`<span class="chip zh" id="c${i}" onclick="pk(${i})">${esc(w)}</span>`).join("")}</div>
+ <button class="btn" onclick="exShow('order')">Làm lại</button> <button class="btn main" onclick="sub('order')">Kiểm tra</button><div id="fb"></div></div>`;
+ else app.innerHTML=`<h2>Điền từ <span class="mut" style="font-size:1rem">${ei+1}/${EX.length}</span></h2><div class="card"><p class="zh" style="font-size:1.5rem">${esc(x.q)}</p>${x.options.map(o=>`<span class="chip zh" onclick="pick=['${esc(o)}'];sub('blank')">${esc(o)}</span>`).join("")}<div id="fb"></div></div>`}
+function pk(i){const x=EX[ei];pick.push(i);$("#c"+i).classList.add("used");$("#slot").textContent=pick.map(j=>x.words[j]).join("")}
+async function sub(t){const x=EX[ei];const a=t=="order"?pick.map(j=>x.words[j]).join(""):pick[0];if(!a)return $("#fb").innerHTML=err("Hãy chọn đáp án trước.");
+ const r=await post("/api/exercises/answer",{id:x.id,answer:a});if(r.error)return $("#fb").innerHTML=err(r.error);
+ $("#fb").innerHTML=`<div class="fb"><b class="${r.ok?"ok":"no"}">${r.ok?"Đúng ✔":"Chưa đúng ✘"}</b> Bạn chọn: ${esc(a)}\nĐáp án: <span class="zh">${esc(r.answer)}</span>${r.pinyin?"\n"+esc(r.pinyin):""}${r.vi?"\n"+esc(r.vi):""}\n\n<b>Vì sao:</b> ${esc(r.why)}${r.ok?"":"\n(Câu này đã được lưu vào Sổ lỗi sai.)"}</div><button class="btn main" style="margin-top:10px" onclick="ei++;exShow('${t}')">Câu tiếp</button>`}
+
+let rec,chunks=[];
+function v_pron(){const T=[["mā","thanh 1: cao, đều"],["má","thanh 2: đi lên như hỏi 'hả?'"],["mǎ","thanh 3: xuống thấp rồi lên nhẹ"],["mà","thanh 4: rơi dứt khoát"],["ma","thanh nhẹ: ngắn, nhẹ"]];
+ const S=[["zhī","chī","shī","rī"],["zī","cī","sī"],["jī","qī","xī"]];
+ app.innerHTML=`<h2>Luyện phát âm</h2><div class="card"><b>Bốn thanh và thanh nhẹ (ma)</b><table>${T.map(t=>`<tr><td class="zh" style="font-size:1.5rem">${t[0]}</td><td>${t[1]}</td><td><button class="btn" onclick="speak('${t[0]}')">🔊</button></td></tr>`).join("")}</table></div>
+ <div class="card"><b>Âm dễ nhầm</b> <span class="mut">(zh-ch-sh-r / z-c-s / j-q-x)</span><br>${S.flat().map(s=>`<span class="chip" onclick="speak('${s}')">${s}</span>`).join("")}</div>
+ <div class="card"><b>Ghi âm và nghe lại giọng bạn</b><p class="mut">Giọng mẫu dùng bộ đọc của trình duyệt (chất lượng tùy thiết bị). Hệ thống chưa tự chấm thanh điệu: hãy nghe mẫu, ghi âm, rồi so sánh bằng tai.</p>
+ <input id="ptext" value="我今天学习中文" class="zh"><button class="btn" onclick="speak($('#ptext').value)">🔊 Nghe mẫu</button>
+ <button class="btn main" id="rb" onclick="recToggle()">● Ghi âm</button><audio id="pa" controls style="width:100%;margin-top:8px"></audio><div id="pe"></div></div>`}
+async function recToggle(){if(rec&&rec.state=="recording"){rec.stop();$("#rb").textContent="● Ghi âm";return}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(s);rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{$("#pa").src=URL.createObjectURL(new Blob(chunks));s.getTracks().forEach(t=>t.stop())};rec.start();$("#rb").textContent="■ Dừng"}
+ catch(e){$("#pe").innerHTML=err("Không truy cập được micro. Hãy cho phép micro và dùng HTTPS.")}}
+
+function v_write(){app.innerHTML=`<h2>Luyện viết câu</h2><div class="card"><p>Tự đặt câu trước, rồi nhận sửa lỗi bằng tiếng Việt.</p><input id="wt" value="Dùng 今天, 学习, 中文 để đặt một câu"><textarea id="wx" rows="3" class="zh" placeholder="Viết câu tiếng Trung của bạn…"></textarea>
+ <button class="btn main" onclick="wc()">Chấm và sửa lỗi</button><div id="wf"></div></div>`}
+async function wc(){const f=$("#wf");f.innerHTML="Đang chấm…";const r=await post("/api/write/check",{task:$("#wt").value,text:$("#wx").value});f.innerHTML=r.error?err(r.error):`<div class="fb">${esc(r.feedback)}</div>`}
+
+async function v_errors(){const r=await api("/api/errors");if(r.error)return app.innerHTML=err(r.error);
+ app.innerHTML=`<h2>Sổ lỗi sai</h2>${r.items.length?r.items.map(e=>`<div class="card"><b>${esc(e.kind)}</b> <span class="mut">· sai ${e.count} lần · ${esc(e.ts.slice(0,10))}</span><p class="zh">${esc(e.q)}</p><p>Bạn: <span class="no">${esc(e.mine)}</span><br>Đúng: <span class="ok zh">${esc(e.correct)}</span></p><p class="mut">${esc(e.reason)}</p></div>`).join(""):`<div class="card">Chưa có lỗi nào. Làm Flashcard hoặc bài tập, lỗi sẽ tự được lưu ở đây.</div>`}`}
+
+async function v_lab(){const r=await api("/api/uploads");app.innerHTML=`<h2>Exam Lab</h2><div class="card"><p>Tải file lên để lưu trữ. File <b>CSV/TXT</b> dạng <code>chữ Hán,pinyin,nghĩa,loại từ,cấp</code> sẽ được nhập thẳng vào Flashcard. PDF, Word, Excel, ảnh, MP3/WAV được lưu lại nhưng <b>chưa</b> tự trích xuất hoặc tạo đề.</p>
+ <input type="file" id="uf"><button class="btn main" onclick="upl()">Tải lên</button><div id="um"></div></div>
+ <div class="card"><b>File đã tải</b>${(r.items||[]).map(u=>`<p>${esc(u.name)}<br><span class="mut">${esc(u.note)}</span></p>`).join("")||'<p class="mut">Chưa có file.</p>'}</div>
+ <div class="card"><a class="btn" href="/api/backup">Tải bản sao lưu dữ liệu (.db)</a></div>`}
+async function upl(){const f=$("#uf").files[0];if(!f)return $("#um").innerHTML=err("Chưa chọn file.");const fd=new FormData();fd.append("file",f);const r=await api("/api/uploads",{method:"POST",body:fd});r.error?$("#um").innerHTML=err(r.error):v_lab()}
+boot();
+</script></body></html>
